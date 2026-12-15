@@ -90,7 +90,7 @@ private class ShadowView: UIView, Shadowable {
 }
 
 extension FluentTheme.ShadowToken: @retroactive CaseIterable {
-    public static var allCases: [FluentTheme.ShadowToken] = [
+    public static let allCases: [FluentTheme.ShadowToken] = [
         .clear,
         .shadow02,
         .shadow04,
@@ -116,6 +116,8 @@ extension FluentTheme.ShadowToken: @retroactive CaseIterable {
             return "Shadow28"
         case .shadow64:
             return "Shadow64"
+        @unknown default:
+            return "Unknown"
         }
     }
 }

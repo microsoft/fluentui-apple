@@ -123,6 +123,8 @@ class SegmentedControlDemoController: DemoController {
                 return .brandNavBar
             case .neutralOverCanvasPill, .brandOverCanvasPill:
                 return .canvas
+            @unknown default:
+                return .canvas
             }
         }()
         let backgroundView = ColoredPillBackgroundView(style: backgroundStyle)

@@ -93,7 +93,7 @@ import UIKit
 }
 
 /// View that represents the avatar.
-public struct Avatar: View, TokenizedControlView, Equatable {
+public struct Avatar: View, TokenizedControlView, @MainActor Equatable {
     public static func == (lhs: Avatar, rhs: Avatar) -> Bool {
         lhs.state == rhs.state
     }

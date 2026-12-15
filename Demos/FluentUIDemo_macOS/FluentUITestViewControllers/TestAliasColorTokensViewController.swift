@@ -372,9 +372,12 @@ extension FluentTheme.ColorToken {
             return "PresenceAvailable"
         case .presenceOof:
             return "PresenceOof"
+        @unknown default:
+            return "Unknown"
         }
     }
 
+    @MainActor
     func textColor(_ fluentTheme: FluentTheme) -> Color {
         switch self {
         case .background1,
@@ -478,6 +481,8 @@ extension FluentTheme.ColorToken {
              .presenceAvailable,
              .presenceOof:
             return fluentTheme.swiftUIColor(.foregroundLightStatic)
+        @unknown default:
+            return fluentTheme.swiftUIColor(.foreground1)
         }
     }
 }

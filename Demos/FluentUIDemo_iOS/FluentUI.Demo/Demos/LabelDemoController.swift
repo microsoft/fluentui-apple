@@ -88,6 +88,8 @@ extension TextColorStyle {
             return "Primary"
         case .error:
             return "Error"
+        @unknown default:
+            return "Unknown"
         }
     }
 }
@@ -121,6 +123,8 @@ extension FluentTheme.TypographyToken {
             return "Caption 2 Strong"
         case .caption2:
             return "Caption 2"
+        @unknown default:
+            return "Unknown"
         }
     }
 }

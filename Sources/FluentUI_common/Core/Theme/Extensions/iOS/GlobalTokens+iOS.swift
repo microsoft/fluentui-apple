@@ -6,7 +6,7 @@
 #if canImport(UIKit)
 import SwiftUI
 
-extension GlobalTokens : PlatformGlobalTokenProviding {
+nonisolated extension GlobalTokens: PlatformGlobalTokenProviding {
     public static func fontSize(for token: GlobalTokens.FontSizeToken) -> CGFloat {
         switch token {
         case .size100:

@@ -8,7 +8,7 @@ import FluentUI_common
 #endif
 import UIKit
 
-public extension GlobalTokens {
+nonisolated public extension GlobalTokens {
 
     // MARK: - BrandColor
 

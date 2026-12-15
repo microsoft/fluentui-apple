@@ -99,6 +99,8 @@ class PillButtonBarDemoController: DemoController {
                 return .neutralNavBar
             case .onBrand:
                 return .brandNavBar
+            @unknown default:
+                return .neutralNavBar
             }
         }()
 

@@ -390,6 +390,8 @@ extension FluentTheme.ColorToken {
             return "PresenceAvailable"
         case .presenceOof:
             return "PresenceOof"
+        @unknown default:
+            return "Unknown"
         }
     }
 
@@ -488,6 +490,8 @@ extension FluentTheme.ColorToken {
              .presenceAvailable,
              .presenceOof:
             return fluentTheme.color(.foregroundLightStatic)
+        @unknown default:
+            return fluentTheme.color(.foreground1)
         }
     }
 

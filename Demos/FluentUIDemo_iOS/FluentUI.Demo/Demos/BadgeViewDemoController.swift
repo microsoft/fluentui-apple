@@ -219,6 +219,8 @@ extension BadgeView.SizeCategory {
             return "Small"
         case .medium:
             return "Medium"
+        @unknown default:
+            return "Unknown"
         }
     }
 }
@@ -238,6 +240,8 @@ extension BadgeView.Style {
             return "Success"
         case .neutral:
             return "Neutral"
+        @unknown default:
+            return "Unknown"
         }
     }
 }

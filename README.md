@@ -12,8 +12,8 @@ Fluent UI Apple contains native UIKit and AppKit controls aligned with [Microsof
 #### Requirements
 
 - iOS 17+ or macOS 14+
-- Xcode 26.2+
-- Swift 5.9+
+- Xcode 27.2+
+- Swift 6.2+
 
 #### Using Swift Package Manager
 
@@ -24,6 +24,12 @@ dependencies: [
     .package(url: "https://github.com/microsoft/fluentui-apple.git", .upToNextMinor(from: "X.X.X")),
 ],
 ```
+
+#### Building for distribution
+
+Regular builds through `scripts/xcodebuild_wrapper.sh`, including the existing CI jobs, enable `BUILD_LIBRARY_FOR_DISTRIBUTION=YES` to validate library evolution and generated Swift module interfaces.
+
+The iOS demo app does not emit a module interface because it uses an Objective-C bridging header. The FluentUI libraries still emit and verify their interfaces.
 
 ### Import and use FluentUI
 

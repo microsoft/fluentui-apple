@@ -88,6 +88,8 @@ class CardViewDemoController: DemoController {
                     addRow(items: [cardWithLongTitle])
                     addRow(items: [cardWithLongTitleAndSubtitle])
                 }
+            @unknown default:
+                break
             }
         }
 
@@ -106,6 +108,8 @@ extension CardSize {
             return "Small Card"
         case .large:
             return "Large Card"
+        @unknown default:
+            return "Unknown"
         }
     }
 }

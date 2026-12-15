@@ -151,6 +151,8 @@ extension MSFAvatarSize {
             return ".size56"
         case .size72:
             return ".size72"
+        @unknown default:
+            return "Unknown"
         }
     }
 }

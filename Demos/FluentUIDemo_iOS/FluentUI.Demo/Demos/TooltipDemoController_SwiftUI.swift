@@ -115,6 +115,8 @@ private extension Tooltip.ArrowDirection {
             return "Left"
         case .right:
             return "Right"
+        @unknown default:
+            return "Unknown"
         }
     }
 }
@@ -128,6 +130,8 @@ private extension Tooltip.DismissMode {
             return "Tap on Tooltip"
         case .tapOnTooltipOrAnchor:
             return "Tap on Tooltip or Anchor"
+        @unknown default:
+            return "Unknown"
         }
     }
 }

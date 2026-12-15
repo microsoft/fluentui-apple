@@ -248,6 +248,8 @@ extension MSFActivityIndicatorSize {
             return "large"
         case .xLarge:
             return "xLarge"
+        @unknown default:
+            return "Unknown"
         }
     }
 }

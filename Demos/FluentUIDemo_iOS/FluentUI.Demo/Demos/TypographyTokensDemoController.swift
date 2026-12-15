@@ -47,7 +47,7 @@ class TypographyTokensDemoController: DemoTableViewController {
 // MARK: - Private extensions
 
 extension FluentTheme.TypographyToken: @retroactive CaseIterable {
-    public static var allCases: [FluentTheme.TypographyToken] = [
+    public static let allCases: [FluentTheme.TypographyToken] = [
         .display,
         .largeTitle,
         .title1,
@@ -91,6 +91,8 @@ extension FluentTheme.TypographyToken: @retroactive CaseIterable {
             return "Caption 2 Strong"
         case .caption2:
             return "Caption 2"
+        @unknown default:
+            return "Unknown"
         }
     }
 }

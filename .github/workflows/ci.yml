@@ -12,7 +12,7 @@ on:
 
 jobs:
   validation:
-    runs-on: macos-15
+    runs-on: xcode-27
     strategy:
       fail-fast: true
     steps:
@@ -22,15 +22,15 @@ jobs:
     - name: validation
       run: scripts/validation.sh
   xcodebuild:
-    runs-on: macos-15
+    runs-on: xcode-27
     strategy:
       fail-fast: false
       matrix:
         build_command: [
           'macos_build FluentUITestApp-macOS Release build',
-          'macos_build FluentUITestApp-macOS Debug build -resultBundlePath TestResultsMac test -destination "platform=macOS,arch=x86_64"',
-          'ios_simulator_build Demo.Development Debug build test -resultBundlePath TestResultsiOS -destination "platform=iOS Simulator,name=iPhone 17 Pro"',
-          'ios_device_build Demo.Development Release build',
+          'macos_build FluentUITestApp-macOS Debug build -resultBundlePath TestResultsMac test -destination "platform=macOS,arch=arm64"',
+          'ios_simulator_build Demo.Development Debug build test -resultBundlePath TestResultsiOS -destination "platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2"',
+          'ios_device_build_and_check Demo.Development Release build',
           'visionos_simulator_build Demo.Development Debug build',
         ]
 

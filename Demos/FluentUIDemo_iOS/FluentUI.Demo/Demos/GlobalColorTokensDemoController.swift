@@ -53,6 +53,8 @@ class GlobalColorTokensDemoController: DemoTableViewController {
                 return .white
             case .primary, .tint10, .tint20, .tint30, .tint40, .tint50, .tint60:
                 return .black
+            @unknown default:
+                return .label
             }
         } else {
             switch colorToken {
@@ -60,6 +62,8 @@ class GlobalColorTokensDemoController: DemoTableViewController {
                 return .white
             case .tint40, .tint50, .tint60:
                 return .black
+            @unknown default:
+                return .label
             }
         }
     }
@@ -172,6 +176,8 @@ private extension GlobalTokens.SharedColorSet {
             return "Teal"
         case .yellow:
             return "Yellow"
+        @unknown default:
+            return "Unknown"
         }
     }
 }
@@ -203,6 +209,8 @@ private extension GlobalTokens.SharedColorToken {
             return "Tint 50"
         case .tint60:
             return "Tint 60"
+        @unknown default:
+            return "Unknown"
         }
     }
 }

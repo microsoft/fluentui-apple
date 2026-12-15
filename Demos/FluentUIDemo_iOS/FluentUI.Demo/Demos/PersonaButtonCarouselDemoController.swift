@@ -82,6 +82,8 @@ class PersonaButtonCarouselDemoController: DemoTableViewController {
                 return "Small"
             case .large:
                 return "Large"
+            @unknown default:
+                return "Unknown"
             }
         }()
         let styleString = { () -> String in
@@ -164,6 +166,8 @@ class PersonaButtonCarouselDemoController: DemoTableViewController {
             cell = tableView.dequeueReusableCell(withIdentifier: PersonaButtonCarouselDemoController.largeCarouselReuseIdentifier, for: indexPath)
         case .small:
             cell = tableView.dequeueReusableCell(withIdentifier: PersonaButtonCarouselDemoController.smallCarouselReuseIdentifier, for: indexPath)
+        @unknown default:
+            cell = tableView.dequeueReusableCell(withIdentifier: PersonaButtonCarouselDemoController.smallCarouselReuseIdentifier, for: indexPath)
         }
 
         let carousel = MSFPersonaButtonCarousel(size: size)
@@ -200,6 +204,8 @@ class PersonaButtonCarouselDemoController: DemoTableViewController {
         case .large:
             cell = tableView.dequeueReusableCell(withIdentifier: PersonaButtonCarouselDemoController.largeButtonReuseIdentifier, for: indexPath)
         case .small:
+            cell = tableView.dequeueReusableCell(withIdentifier: PersonaButtonCarouselDemoController.smallButtonReuseIdentifier, for: indexPath)
+        @unknown default:
             cell = tableView.dequeueReusableCell(withIdentifier: PersonaButtonCarouselDemoController.smallButtonReuseIdentifier, for: indexPath)
         }
 

@@ -158,6 +158,8 @@ extension ButtonStyle {
             return "Floating subtle"
         case .outline:
             return "Outline accent"
+        @unknown default:
+            return "Unknown"
         }
     }
 
@@ -180,6 +182,8 @@ extension ButtonSizeCategory {
             return "medium"
         case .small:
             return "small"
+        @unknown default:
+            return "Unknown"
         }
     }
 
@@ -188,6 +192,8 @@ extension ButtonSizeCategory {
         case .large, .medium:
             return UIImage(named: "Placeholder_20")!
         case .small:
+            return nil
+        @unknown default:
             return nil
         }
     }
