@@ -69,8 +69,8 @@ echo "Building iOS Testapp Debug Device"
 $XCODEBUILD_WRAPPER_LOCATION ios_device_build Demo.Development Debug build
 handle_exit_code
 
-echo "Building iOS Testapp Release Device"
-$XCODEBUILD_WRAPPER_LOCATION ios_device_build Demo.Development Release build
+echo "Building iOS Testapp Release Device and checking Swift consumers"
+$XCODEBUILD_WRAPPER_LOCATION ios_device_build_and_check Demo.Development Release build
 handle_exit_code
 
 echo "Building visionOS Testapp Debug Simulator"

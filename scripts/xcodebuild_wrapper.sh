@@ -48,6 +48,19 @@ function ios_device_build()
     return $?
 }
 
+# Type-check both consumer language modes against the same distribution build.
+function ios_device_build_and_check()
+{
+    local derived_data="$PWD/.build/FluentUI-iOS"
+    ios_device_build "$@" -derivedDataPath "$derived_data" || return $?
+
+    local products="$derived_data/Build/Products/$2-iphoneos"
+    local consumer=(xcrun --sdk iphoneos swiftc -typecheck -warnings-as-errors
+                    -target arm64-apple-ios17.0 -I "$products" Tests/Compatibility/GlobalTokensConsumer.swift)
+    "${consumer[@]}" -swift-version 5 -strict-concurrency=targeted &&
+        "${consumer[@]}" -swift-version 6 -strict-concurrency=complete
+}
+
 # Run a macOS build and test with the specified scheme, configuration, and build commands
 # 
 # \param $1 scheme
