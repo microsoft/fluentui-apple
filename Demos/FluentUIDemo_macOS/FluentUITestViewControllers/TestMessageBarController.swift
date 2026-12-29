@@ -10,6 +10,8 @@ import SwiftUI
 /// Test view controller for the MessageBar class
 class TestMessageBarController: NSViewController {
 	private let stackingView = MessageBarStackHostingView()
+	private let customIconBarID: Int = 3
+	private let customIconToggleButton: NSButton = NSButton(checkboxWithTitle: "Show bar with a custom icon", target: nil, action: nil)
 
 	override func viewDidLoad() {
 		stackingView.translatesAutoresizingMaskIntoConstraints = false
@@ -53,10 +55,47 @@ class TestMessageBarController: NSViewController {
 			stackingView.addBar(barID: ii, configuration: configuration)
 			stackingView.showBar(barID: ii)
 		}
+
+		// A bar with its own icon in place of the warning triangle.
+		let customIconConfiguration = MessageBarConfigurationObject()
+		customIconConfiguration.title = "Custom Icon"
+		customIconConfiguration.message = "This message bar shows its own icon in place of the warning triangle."
+		customIconConfiguration.hasCloseButton = true
+		customIconConfiguration.leadingImage = Image(systemName: "star.fill")
+		customIconConfiguration.leadingImageAccessibilityLabel = "Star"
+		customIconConfiguration.onClose = { [weak self] in
+			self?.customIconToggleButton.state = .off
+			self?.setCustomIconBarShown(false)
+		}
+		stackingView.addBar(barID: customIconBarID, configuration: customIconConfiguration)
+		stackingView.showBar(barID: customIconBarID)
 		stackingView.updateLayout()
+
+		customIconToggleButton.target = self
+		customIconToggleButton.action = #selector(toggleCustomIconBar(_:))
+		customIconToggleButton.state = .on
+		customIconToggleButton.translatesAutoresizingMaskIntoConstraints = false
+		view.addSubview(customIconToggleButton)
+		view.addConstraints([
+			customIconToggleButton.leadingAnchor.constraint(equalTo: toggleButton.leadingAnchor),
+			customIconToggleButton.topAnchor.constraint(equalTo: toggleButton.bottomAnchor, constant: 8)
+		])
 	}
 
 	@objc private func toggleDrawsTopDivider(_ sender: NSButton) {
 		stackingView.drawsTopDivider = (sender.state == .on)
+	}
+
+	@objc private func toggleCustomIconBar(_ sender: NSButton) {
+		setCustomIconBarShown(sender.state == .on)
+	}
+
+	private func setCustomIconBarShown(_ isShown: Bool) {
+		if isShown {
+			stackingView.showBar(barID: customIconBarID)
+		} else {
+			stackingView.hideBar(barID: customIconBarID)
+		}
+		stackingView.updateLayout()
 	}
 }

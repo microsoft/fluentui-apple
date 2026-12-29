@@ -37,7 +37,14 @@ public struct MessageBar: View, TokenizedControlView {
 
 	@ViewBuilder
 	private var leadingImage: some View {
-		Image(systemName: "exclamationmark.triangle")
+		if let image = configuration.leadingImage {
+			let accessibilityLabel = configuration.leadingImageAccessibilityLabel
+			image
+				.accessibilityLabel(accessibilityLabel ?? "")
+				.accessibilityHidden(accessibilityLabel == nil)
+		} else {
+			Image(systemName: "exclamationmark.triangle")
+		}
 	}
 
 	@ViewBuilder

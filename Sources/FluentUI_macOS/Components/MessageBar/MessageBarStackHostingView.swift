@@ -16,6 +16,10 @@ public class MessageBarConfigurationObject: NSObject {
 	@objc public var hasCloseButton: Bool = true
 	@objc public var onClose: (() -> Void)?
 	@objc public var onAction: ((Int) -> Void)?
+	/// Shown in place of the warning triangle, at its own size (16 × 16 points).
+	public var leadingImage: Image?
+	/// What VoiceOver reads for `leadingImage`; without one, VoiceOver skips the image. Optional.
+	@objc public var leadingImageAccessibilityLabel: String?
 }
 
 /// AppKit wrapper that manages a vertical stack of `MessageBar` instances .
@@ -86,6 +90,8 @@ public final class MessageBarStackHostingView: ControlHostingView {
 			title: configuration.title,
 			message: configuration.message,
 			actionButtonConfiguration: actionButtonConfiguration,
+			leadingImage: configuration.leadingImage,
+			leadingImageAccessibilityLabel: configuration.leadingImageAccessibilityLabel,
 			hasCloseButton: configuration.hasCloseButton,
 			onCloseCallback: configuration.onClose ?? {}
 		)
